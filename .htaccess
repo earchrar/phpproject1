@@ -1,0 +1,14 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On 
+
+    RewriteBase /phpbatch7/part5/public
+    RewriteCond %{REQUEST_FILENAME} !-d 
+    RewriteCond %{REQUEST_FILENAME} !-f 
+    RewriteRule ^(.+)$ index.php?url=$1 [QSA,L]
+
+</IfModule>
+
+# QSA ( Append Query String from request substitue URL )
+    # Request URL = /aboutus?address=yangon 
+    # Redirected URL = index.php?address=yangon
+# L ( Stop processing rules )
